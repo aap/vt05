@@ -210,6 +210,12 @@ int hold;
 int altkey;
 int graph;
 int rerun = 0;
+/* AI copilot feature: begin */
+static int txport = 3456;
+static int rxport = 3457;
+static int scrport = 3458;
+static pthread_mutex_t fblock = PTHREAD_MUTEX_INITIALIZER;
+/* AI copilot feature: end */
 
 /* TODO: implement hold and altkey mode */
 
@@ -218,10 +224,17 @@ recvchar(int c)
 {
 	int x, y;
 
+	/* AI copilot feature: begin */
+	pthread_mutex_lock(&fblock);
+	/* AI copilot feature: end */
+
 	/* Handle cursor addresing */
 	if(cad == 1){
 		cady = c-' ';
 		cad = 2;
+		/* AI copilot feature: begin */
+		pthread_mutex_unlock(&fblock);
+		/* AI copilot feature: end */
 		return;
 	}else if(cad == 2){
 		if(cady >= 0 && cady < TERMHEIGHT)
@@ -229,6 +242,9 @@ recvchar(int c)
 		// TODO: what if c < ' '?
 		curx = c - ' ';
 		cad = 0;
+		/* AI copilot feature: begin */
+		pthread_mutex_unlock(&fblock);
+		/* AI copilot feature: end */
 		return;
 	}
 
@@ -346,6 +362,9 @@ recvchar(int c)
 		cury = TERMHEIGHT-1;
 
 	updatebuf = 1;
+	/* AI copilot feature: begin */
+	pthread_mutex_unlock(&fblock);
+	/* AI copilot feature: end */
 }
 
 void*
@@ -361,6 +380,31 @@ timethread(void *arg)
 	}
 }
 
+/* AI copilot feature: begin */
+static int
+snapscreen(char *buf, int size)
+{
+	int x, y, n;
+	char c;
+
+	pthread_mutex_lock(&fblock);
+	n = 0;
+	for(y = 0; y < TERMHEIGHT && n < size; y++){
+		for(x = 0; x < TERMWIDTH; x++){
+			c = fb[y][x];
+			if(n < size)
+				buf[n++] = (c >= ' ' && c < 0177) ? c : '.';
+		}
+		if(n < size)
+			buf[n++] = '\n';
+	}
+	if(n < size)
+		n += snprintf(buf+n, size-n, "%d %d\n", curx, cury);
+	pthread_mutex_unlock(&fblock);
+	return n;
+}
+/* AI copilot feature: end */
+
 char TERM[] = "vt52";
 char *argv0;
 char *name;
@@ -368,7 +412,7 @@ char *name;
 void
 usage(void)
 {
-	panic("usage: %s [-B] [-r] [-2] [-f] [-b baudrate] command...", argv0);
+	panic("usage: %s [-B] [-r] [-2] [-f] [-b baudrate] [-t txport] [-o outport] [-s scrport] command...", argv0);
 }
 
 int
@@ -397,6 +441,17 @@ main(int argc, char *argv[])
 	case 'f':
 		full = 1;
 		break;
+	/* AI copilot feature: begin */
+	case 't':
+		txport = atoi(EARGF(usage()));
+		break;
+	case 'o':
+		rxport = atoi(EARGF(usage()));
+		break;
+	case 's':
+		scrport = atoi(EARGF(usage()));
+		break;
+	/* AI copilot feature: end */
 	default:
 		usage();
 		break;
@@ -425,6 +480,10 @@ main(int argc, char *argv[])
 
 	pthread_create(&thr1, nil, readthread, nil);
 	pthread_create(&thr2, nil, timethread, nil);
+
+	/* AI copilot feature: begin */
+	remote_init(txport, rxport, scrport, snapscreen);
+	/* AI copilot feature: end */
 
 	if(full)
 		toggle_fullscreen();
