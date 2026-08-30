@@ -3,8 +3,9 @@
 
 Bytes are sent as-is; the server injects them one character at a time,
 interleaved with the user's keystrokes. With --echo, the tool stays
-connected and prints everything that comes back on TX (the complete
-keystroke stream: user keys plus the echoed copy of what was sent).
+connected and prints the keystroke stream live as it arrives (the
+complete stream: user keys plus the echoed copy of what was sent);
+Ctrl-C ends the watch early, the timeout ends it otherwise.
 
 Escapes in the text argument: \\r \\n \\t \\e (escape) \\0 \\\\
 """
@@ -40,7 +41,8 @@ def main():
     ap.add_argument('--host', default='127.0.0.1', help='vt52 host (default 127.0.0.1)')
     ap.add_argument('--port', type=int, default=3456, help='TX port (default 3456)')
     ap.add_argument('--echo', type=float, default=0.0, metavar='SECONDS',
-                    help='after sending, listen for the TX echo this many seconds and print it')
+                    help='after sending, listen for the TX echo this many seconds, '
+                         'printing keystrokes as they arrive (Ctrl-C ends the watch early)')
     args = ap.parse_args()
 
     data = unescape(args.text).encode('latin-1')
@@ -48,17 +50,19 @@ def main():
         s.sendall(data)
         if args.echo > 0:
             s.settimeout(args.echo)
-            buf = b''
             try:
                 while True:
                     b = s.recv(4096)
                     if not b:
                         break
-                    buf += b
+                    sys.stdout.write(show(b))
+                    sys.stdout.flush()
             except socket.timeout:
                 pass
-            sys.stdout.write(show(buf))
+            except KeyboardInterrupt:
+                pass
             sys.stdout.write('\n')
+            sys.stdout.flush()
 
 if __name__ == '__main__':
     main()
