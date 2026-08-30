@@ -2,11 +2,10 @@
 """AI copilot tool: read the vt52's input stream (RX port, default 3457).
 
 Connects to the RX port and prints everything the terminal receives
-from the PDP-11 until the timeout expires or EOF. This stream is
-paced by the simulated baud rate and contains raw terminal bytes,
-including vt52 escape sequences: printable bytes are shown as-is,
-control bytes as \\xNN, so the escape sequences stay visible but are
-never interpreted (use the screen dump for decoded state).
+from the PDP-11 until the timeout expires or EOF. Output prints live
+as it arrives; Ctrl-C ends the watch early. Printable bytes are shown
+as-is, control bytes as \\xNN, so the escape sequences stay visible
+but are never interpreted (use the screen dump for decoded state).
 
 The client never sends anything on RX; the server ignores input.
 """
@@ -33,20 +32,24 @@ def main():
                     help='stop after this many bytes (0 = no limit, default 0)')
     args = ap.parse_args()
 
-    data = b''
     with socket.create_connection((args.host, args.port), timeout=5) as s:
         s.settimeout(args.timeout)
+        got = 0
         try:
-            while args.bytes == 0 or len(data) < args.bytes:
-                want = 65536 if args.bytes == 0 else min(65536, args.bytes - len(data))
+            while args.bytes == 0 or got < args.bytes:
+                want = 65536 if args.bytes == 0 else min(65536, args.bytes - got)
                 b = s.recv(want)
                 if not b:
                     break
-                data += b
+                got += len(b)
+                sys.stdout.write(show(b))
+                sys.stdout.flush()
         except socket.timeout:
             pass
-    sys.stdout.write(show(data))
-    sys.stdout.write('\n')
+        except KeyboardInterrupt:
+            pass
+        sys.stdout.write('\n')
+        sys.stdout.flush()
 
 if __name__ == '__main__':
     main()
