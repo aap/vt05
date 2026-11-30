@@ -1,0 +1,170 @@
+[*]
+[*] GTKWave Analyzer v3.3.109 (w)1999-2020 BSI
+[*] Wed Nov 24 09:26:27 2021
+[*]
+[dumpfile] "/u/aap/src/verilog/vt52/dump.vcd"
+[dumpfile_mtime] "Tue Nov 23 23:36:06 2021"
+[dumpfile_size] 101732852
+[savefile] "/u/aap/src/verilog/vt52/vt52.gtkw"
+[timestart] 41897000
+[size] 1920 1080
+[pos] -1 -1
+*-19.000000 43766820 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_vt52.
+[treeopen] tb_vt52.vt52_time.
+[sst_width] 214
+[signals_width] 232
+[sst_expanded] 1
+[sst_vpaned_height] 321
+@28
+tb_vt52.vt52_time.init
+@800200
+-Time
+@28
+tb_vt52.vt52_time.b_osc
+tb_vt52.vt52_time.t2
+tb_vt52.vt52_time.te
+tb_vt52.vt52_time.tf
+tb_vt52.vt52_time.tw
+tb_vt52.vt52_time.en_cycle
+tb_vt52.vt52_time.tg
+tb_vt52.vt52_time.th
+tb_vt52.vt52_time.tj
+tb_vt52.vt52_time.init
+@22
+tb_vt52.vt52_time.cnt1[3:0]
+tb_vt52.vt52_time.cnt2[3:0]
+tb_vt52.vt52_time.cnt3[3:0]
+tb_vt52.vt52_time.cnt4[3:0]
+tb_vt52.vt52_time.cnt5[3:0]
+@28
+tb_vt52.vt52_time.b75
+tb_vt52.vt52_time.b110
+tb_vt52.vt52_time.b150
+tb_vt52.vt52_time.b300
+tb_vt52.vt52_time.b600
+tb_vt52.vt52_time.b1200
+tb_vt52.vt52_time.b2400
+tb_vt52.vt52_time.b4800
+tb_vt52.vt52_time.b9600
+tb_vt52.vt52_time.tsc
+tb_vt52.vt52_time.vert
+tb_vt52.vt52_time.vid
+tb_vt52.vt52_time.fly
+tb_vt52.vt52_time.horiz
+tb_vt52.vt52_time.sync
+tb_vt52.vt52_time.clk_vsr_ld
+tb_vt52.vt52_time.vsr_ld_ff
+tb_vt52.vt52_time.auto_inc_x
+tb_vt52.vt52_time.vsr_ld
+tb_vt52.vt52_time.t2
+@200
+-
+@28
+tb_vt52.vt52_time.pc_clk
+tb_vt52.vt52_time.flag_test_ff
+tb_vt52.vt52_time.ld_pc
+@30
+tb_vt52.vt52_time.pc[9:0]
+@28
+tb_vt52.vt52_time.flag_test_ff
+@1000200
+-Time
+@30
+tb_vt52.vt52_time.romdata[7:0]
+tb_vt52.vt52_time.breg[6:0]
+@800200
+-Data
+@28
+tb_vt52.vt52_data.cursor
+tb_vt52.vt52_time.cff
+tb_vt52.vt52_data.scff
+tb_vt52.vt52_data.abcd[3:0]
+tb_vt52.vt52_data.efgh[3:0]
+tb_vt52.vt52_data.flag
+tb_vt52.vt52_data.h
+tb_vt52.vt52_data.mode0
+tb_vt52.vt52_data.mode1
+@30
+tb_vt52.vt52_data.ac[6:0]
+tb_vt52.vt52_data.xreg[6:0]
+tb_vt52.vt52_data.x[6:0]
+tb_vt52.vt52_data.yreg[4:0]
+@28
+tb_vt52.vt52_data.remap
+@30
+tb_vt52.vt52_data.adr[10:0]
+tb_vt52.vt52_data.memout[6:0]
+tb_vt52.vt52_data.mb[6:0]
+tb_vt52.vt52_data.di[6:0]
+@28
+tb_vt52.vt52_data.done_ff
+tb_vt52.vt52_data.write_ff
+tb_vt52.vt52_data.ld_ram
+@22
+tb_vt52.vt52_data.cd[6:0]
+@28
+tb_vt52.vt52_data.vsr_ld
+tb_vt52.vt52_data.b_osc
+tb_vt52.vt52_data.vsr[7:0]
+@800200
+-Inst
+@28
+tb_vt52.vt52_data.scff
+tb_vt52.vt52_data.zxzy
+tb_vt52.vt52_data.dxdy
+tb_vt52.vt52_data.m2ac
+@200
+-
+@28
+tb_vt52.vt52_data.svid
+tb_vt52.vt52_data.cx8
+tb_vt52.vt52_data.ia
+tb_vt52.vt52_data.ac2m
+@200
+-
+@28
+tb_vt52.vt52_data.b2y
+tb_vt52.vt52_data.ixdy
+tb_vt52.vt52_data.ia1
+tb_vt52.vt52_data.m2u
+@200
+-
+@28
+tb_vt52.vt52_data.cbff
+tb_vt52.vt52_data.ix
+tb_vt52.vt52_data.iy
+tb_vt52.vt52_data.b2m
+@200
+-
+@28
+tb_vt52.vt52_data.zcav
+tb_vt52.vt52_data.zac
+tb_vt52.vt52_data.dy
+tb_vt52.vt52_data.m2x
+@200
+-
+@28
+tb_vt52.vt52_data.lpb
+tb_vt52.vt52_data.m1
+tb_vt52.vt52_data.irom
+tb_vt52.vt52_data.u2m
+@200
+-
+@28
+tb_vt52.vt52_data.epr
+tb_vt52.vt52_data.zx
+tb_vt52.vt52_data.dx
+tb_vt52.vt52_data.m2b
+@200
+-
+@28
+tb_vt52.vt52_data.hpr_zy
+tb_vt52.vt52_data.m0
+tb_vt52.vt52_data.dac
+tb_vt52.vt52_data.graphic
+@1000200
+-Inst
+-Data
+[pattern_trace] 1
+[pattern_trace] 0
