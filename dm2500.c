@@ -170,6 +170,9 @@ scroll(void)
 		fb[TERMHEIGHT-1][x] = ' ';
 }
 
+#define LOG(...) {}
+//#define LOG(...) fprintf(stderr, ##__VA_ARGS__);
+
 void
 recvchar(int c)
 {
@@ -180,9 +183,9 @@ recvchar(int c)
 	int x, y;
 
 	if(c >= 040 && c < 0177)
-	  fprintf(stderr, "%c", c);
+	  LOG("%c", c)
 	else
-	  fprintf(stderr, "[%c/%o]", c, c);
+	  LOG("[%c/%o]", c, c)
 
 	switch(c){
 	case 000:
@@ -203,12 +206,12 @@ recvchar(int c)
 		break;
 	case 014:	/* FF ^L */
 		read(pty, &c, 1);
-		fprintf(stderr, "[%o]", c);
+		LOG("[%o]", c)
 		curx = c ^ 0140;
 		read(pty, &c, 1);
-		fprintf(stderr, "[%o]", c);
+		LOG("[%o]", c)
 		cury = c ^ 0140;
-		fprintf(stderr, "{%d,%d}", curx, cury);
+		LOG("{%d,%d}", curx, cury)
 		break;
 	case 015:	/* CR */
 		curx = 0;
@@ -248,7 +251,7 @@ recvchar(int c)
 		curx = cury = 0;
 		break;
 	case 020:	/* ^P */
-		fprintf(stderr, "[INSERT/DELETE]");
+		LOG("[INSERT/DELETE]")
 		insdel_mode = 1;
 		break;
 	case 030:	/* CAN ^X */
