@@ -35,6 +35,11 @@ void mkwindow(SDL_Window **window, SDL_Renderer **renderer,
 	      char *title, int width, int height);
 void mainloop(void);
 void toggle_fullscreen(void);
+/* AI copilot feature: begin */
+void remote_keyboard(int c);
+void remote_output(int c);
+void remote_init(int txport, int rxport, int scrport, int (*snapfn)(char*, int));
+/* AI copilot feature: end */
 
 extern char **cmd;	// the command to run
 extern int baud;

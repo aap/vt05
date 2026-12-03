@@ -257,14 +257,19 @@ keydown(SDL_Keysym keysym, int repeat)
 		key &= 037;
 //	printf("%o(%d %d) %c\n", key, shift, ctrl, key);
 
+	/* AI copilot feature: begin */
 	if(alt){
 		buf[0] = '\033';
 		buf[1] = key;
 		write(pty, buf, 2);
+		remote_keyboard(buf[0]);
+		remote_keyboard(buf[1]);
 	}else{
 		buf[0] = key;
 		write(pty, buf, 1);
+		remote_keyboard(buf[0]);
 	}
+	/* AI copilot feature: end */
 
 /*	// local echo for testing
 	recvchar(c);
@@ -309,6 +314,9 @@ readthread(void *p)
 			}
 		}
 		recvchar(c);
+		/* AI copilot feature: begin */
+		remote_output(c);
+		/* AI copilot feature: end */
 
 		/* simulate baudrate */
 		if(baud)
